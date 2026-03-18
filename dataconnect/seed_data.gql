@@ -1,0 +1,115 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "Seed data mutation for demo purposes. Safe to expose to all logged in users.") {
+  user_insertMany(data: [
+    {
+      id: "b4d3c6c0-9a2f-4e0e-8f2c-5b8d2a1c3e4f",
+      username: "user1",
+      email: "user1@example.com",
+      passwordHash: "hashed_password_1",
+      role: "customer",
+      createdAt: "2023-01-01T10:00:00Z",
+      firstName: "Alice",
+      lastName: "Smith",
+      phoneNumber: "111-222-3333",
+      address: "123 Main St"
+    },
+    {
+      id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      username: "merchant1",
+      email: "merchant1@example.com",
+      passwordHash: "hashed_password_2",
+      role: "merchant",
+      createdAt: "2023-01-02T11:00:00Z",
+      firstName: "Bob",
+      lastName: "Johnson",
+      phoneNumber: "444-555-6666",
+      address: "456 Oak Ave"
+    },
+    {
+      id: "f8e7d6c5-b4a3-2109-8765-43210fedcba9",
+      username: "courier1",
+      email: "courier1@example.com",
+      passwordHash: "hashed_password_3",
+      role: "courier",
+      createdAt: "2023-01-03T12:00:00Z",
+      firstName: "Charlie",
+      lastName: "Brown",
+      phoneNumber: "777-888-9999",
+      address: "789 Pine Ln"
+    }
+  ])
+  merchant_insertMany(data: [
+    {
+      id: "5a4b3c2d-1e0f-9876-5432-10fedcba9876",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      name: "Bob's Burgers",
+      address: "456 Oak Ave",
+      status: "open",
+      createdAt: "2023-01-04T13:00:00Z",
+      description: "Delicious gourmet burgers",
+      cuisineType: "American",
+      operatingHours: "Mon-Fri 10am-10pm"
+    }
+  ])
+  product_insertMany(data: [
+    {
+      id: "c9b8a7d6-e5f4-3210-9876-543210fedcba",
+      merchantId: "5a4b3c2d-1e0f-9876-5432-10fedcba9876",
+      name: "Classic Burger",
+      price: 12.99,
+      createdAt: "2023-01-05T14:00:00Z",
+      description: "A classic beef burger with lettuce, tomato, and onion.",
+      imageUrl: "https://example.com/classic_burger.jpg",
+      category: "Burgers"
+    },
+    {
+      id: "1a2b3c4d-5e6f-7890-abcd-ef0123456789",
+      merchantId: "5a4b3c2d-1e0f-9876-5432-10fedcba9876",
+      name: "Fries",
+      price: 4.50,
+      createdAt: "2023-01-05T14:10:00Z",
+      description: "Crispy golden fries",
+      imageUrl: "https://example.com/fries.jpg",
+      category: "Sides"
+    }
+  ])
+  order_insertMany(data: [
+    {
+      id: "e0f1d2c3-b4a5-6789-0123-456789abcdef",
+      customerId: "b4d3c6c0-9a2f-4e0e-8f2c-5b8d2a1c3e4f",
+      merchantId: "5a4b3c2d-1e0f-9876-5432-10fedcba9876",
+      orderDate: "2023-01-06T15:00:00Z",
+      totalAmount: 17.49,
+      status: "pending",
+      deliveryAddress: "123 Main St",
+      createdAt: "2023-01-06T15:00:00Z",
+      notes: "No pickles on the burger"
+    }
+  ])
+  orderItem_insertMany(data: [
+    {
+      orderId: "e0f1d2c3-b4a5-6789-0123-456789abcdef",
+      productId: "c9b8a7d6-e5f4-3210-9876-543210fedcba",
+      quantity: 1,
+      priceAtTimeOfOrder: 12.99
+    },
+    {
+      orderId: "e0f1d2c3-b4a5-6789-0123-456789abcdef",
+      productId: "1a2b3c4d-5e6f-7890-abcd-ef0123456789",
+      quantity: 1,
+      priceAtTimeOfOrder: 4.50
+    }
+  ])
+  delivery_insertMany(data: [
+    {
+      id: "2d1c0b9a-8e7f-6543-2109-fedcba987654",
+      orderId: "e0f1d2c3-b4a5-6789-0123-456789abcdef",
+      courierId: "f8e7d6c5-b4a3-2109-8765-43210fedcba9",
+      pickupTime: "2023-01-06T15:30:00Z",
+      dropoffTime: "2023-01-06T16:00:00Z",
+      status: "en_route",
+      createdAt: "2023-01-06T15:20:00Z",
+      courierRating: null,
+      courierLocationHistory: null
+    }
+  ])
+}
