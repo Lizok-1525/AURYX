@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AURYX COMPANY JL</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css" />
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-blackshadow-sm">
+      <div class="container">
+        <!-- Marca -->
+        <a class="navbar-brand d-flex align-items-center" href="index.php">
+          <img
+            src="img/logo.png"
+            alt="AURYX Logo"
+            height="50"
+            class="me-2 logo"
+            width="auto"
+            height="auto"
+        /></a>
+        <span class="fw-bold fst-italic text-gold align-items-center"
+          >AURYX COMPANY JL</span
+        >
+
+        <!-- Botón móvil -->
+        <button
+          class="navbar-toggler border-warning"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Links -->
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+          <a class="nav-link px-3 text-white" href="nosotros.php">Nosotros</a>
+
+          <a class="nav-link px-3 text-white" href="servicios.php">Servicios</a>
+
+          <a class="nav-link px-3 text-white" href="recompensas.php"
+            >Recompensas</a
+          >
+
+          <a
+            class="btn btn-warning ms-lg-3 px-4 rounded-pill"
+            href="contacto.php"
+          >
+            Contacto</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- SERVICIOS -->
+    <div class="content">
+      <div class="container text-center py-5 bg-light">
+        <h2 class="mb-5">Nuestros Servicios</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card shadow h-100">
+              <div class="card-body">
+                <h5 class="card-title">Reparto Profesional</h5>
+                <p class="card-text">Entrega rápida, segura y eficiente.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card shadow h-100">
+              <div class="card-body">
+                <h5 class="card-title">Colaboración Comercial</h5>
+                <p class="card-text">
+                  Impulsamos tu restaurante con estrategia.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card shadow h-100">
+              <div class="card-body">
+                <h5 class="card-title">Servicios por Ubicación</h5>
+                <p class="card-text">
+                  Mostramos restaurantes cercanos en tiempo real.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container my-5">
+          <h2 class="text-center mb-4">Servicios Disponibles Cerca de Ti</h2>
+
+          <div id="map" style="height: 500px" class="rounded shadow"></div>
+        </div>
+      </div>
+    </div>
+    <script
+      async
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDMC-2oo0dVW2wr0CXOVXKRXLow8eIjMNE&callback=initMap"
+    ></script>
+
+    <a href="https://wa.me/34TU_NUMERO" class="whatsapp-float">💬</a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
