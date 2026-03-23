@@ -13,23 +13,32 @@ import {
   doc, 
   setDoc,
   getDoc,
-  increment
+  increment,
+  Timestamp
 } from "firebase/firestore";
 import { 
   Send, 
   Headset, 
   CheckCheck,
-  Clock
+  Clock,
+  Sparkles,
+  Command,
+  ArrowRight,
+  ShieldCheck,
+  ChevronLeft,
+  LifeBuoy,
+  MessageSquare
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface Message {
   id: string;
   senderId: string;
   text: string;
-  createdAt: any;
+  createdAt: Timestamp | null;
   read: boolean;
   senderRole?: string;
 }
@@ -47,7 +56,6 @@ export default function MerchantSupportPage() {
         const id = [user.uid, "ADMIN"].sort().join("_");
         setChatId(id);
 
-        // Asegurar que el chat existe
         const chatRef = doc(db, "chats", id);
         const docSnap = await getDoc(chatRef);
         
@@ -67,15 +75,14 @@ export default function MerchantSupportPage() {
                 role: "admin"
               }
             },
-            lastMessage: "Contacto inicial de comercio",
+            lastMessage: "Contacto inicial.",
             lastActivity: serverTimestamp(),
-            unreadCountAdmin: 0,
+            unreadCountAdmin: 1, // To notify admin
             unreadCountUser: 0,
             supportType: "MERCHANT"
           });
         }
 
-        // Suscribirse a mensajes
         const q = query(
           collection(db, "chats", id, "messages"),
           orderBy("createdAt", "asc")
@@ -87,7 +94,6 @@ export default function MerchantSupportPage() {
           setLoading(false);
           setTimeout(() => scrollToBottom(), 100);
           
-          // Marcar como leídos por el usuario
           updateDoc(chatRef, { unreadCountUser: 0 });
         });
 
@@ -131,101 +137,106 @@ export default function MerchantSupportPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto h-[calc(100vh-10rem)] flex flex-col bg-gray-900 border border-gray-800 rounded-3xl overflow-hidden shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-500">
-      {/* Header */}
-      <div className="p-6 bg-gray-950/50 border-b border-gray-800 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-            <Headset className="w-6 h-6 text-indigo-400" />
+    <div className="max-w-4xl mx-auto h-[calc(100vh-10rem)] flex flex-col bg-[#050505] border border-white/5 rounded-[40px] overflow-hidden shadow-2xl relative">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none opacity-50"></div>
+
+      <div className="p-8 bg-gray-950/50 backdrop-blur-3xl border-b border-white/5 flex items-center justify-between z-10 transition-all">
+        <div className="flex items-center gap-6">
+          <div className="w-16 h-16 rounded-[24px] bg-white text-black flex items-center justify-center shadow-2xl shadow-white/5 ring-4 ring-white/5 relative">
+            <LifeBuoy className="w-8 h-8" />
+            <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-4 border-gray-950"></div>
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white tracking-tight">Centro de Ayuda</h1>
-            <div className="flex items-center gap-2 mt-0.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <p className="text-sm text-gray-500 font-medium">Soporte técnico en línea</p>
-            </div>
-          </div>
-        </div>
-        <div className="hidden md:flex items-center gap-6">
-          <div className="flex flex-col items-end">
-            <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">PROMEDIO DE RESPUESTA</span>
-            <div className="flex items-center gap-2 text-indigo-400">
-              <Clock className="w-4 h-4" />
-              <span className="text-sm font-bold">2-5 minutos</span>
+            <h1 className="text-2xl font-black text-white tracking-tighter leading-none mb-2">Soporte Merchant</h1>
+            <div className="flex items-center gap-3">
+              <span className="text-[10px] font-black text-emerald-500 uppercase tracking-widest">Soporte Online</span>
+              <span className="w-1 h-1 bg-gray-800 rounded-full"></span>
+              <div className="flex items-center gap-1.5 text-gray-500">
+                <Clock className="w-3.5 h-3.5" />
+                <span className="text-[10px] font-bold">Respuesta en ~5 min</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Chat Area */}
       <div 
         ref={scrollRef}
-        className="flex-1 overflow-y-auto p-6 space-y-6 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-indigo-500/5 via-transparent to-transparent scrollbar-hide"
+        className="flex-1 overflow-y-auto p-8 space-y-8 bg-[radial-gradient(circle_at_bottom,_rgba(99,102,241,0.03)_0%,_transparent_70%)] scrollbar-hide scroll-smooth"
       >
         {loading ? (
-          <div className="flex justify-center items-center h-full">
-            <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+          <div className="flex flex-col justify-center items-center h-full gap-4 opacity-50">
+            <div className="w-10 h-10 border-4 border-white/10 border-t-indigo-500 rounded-full animate-spin"></div>
+            <span className="text-[10px] font-black uppercase tracking-widest">Conectando...</span>
           </div>
         ) : messages.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-full text-center opacity-60">
-            <Headset className="w-16 h-16 text-gray-700 mb-4" />
-            <h3 className="text-lg font-bold text-white mb-2">¡Hola! ¿Necesitas asistencia?</h3>
-            <p className="text-gray-500 text-sm max-w-xs">Envíanos un mensaje sobre facturación, pedidos o problemas técnicos.</p>
+          <div className="flex flex-col items-center justify-center h-full text-center">
+            <div className="w-24 h-24 bg-white/[0.02] border border-white/5 rounded-[40px] flex items-center justify-center mb-8 shadow-2xl">
+              <Sparkles className="w-10 h-10 text-indigo-500/20" />
+            </div>
+            <h3 className="text-2xl font-black text-white mb-3 tracking-tighter">¡Bienvenido al Soporte Directo!</h3>
+            <p className="text-gray-500 text-sm max-w-xs mx-auto leading-relaxed">
+              Resuelve tus dudas sobre facturación, visibilidad de tu local o soporte técnico en minutos.
+            </p>
           </div>
         ) : (
           messages.map((msg) => {
             const isMe = msg.senderId === auth.currentUser?.uid || msg.senderRole === 'merchant';
             return (
-              <div 
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
                 key={msg.id} 
                 className={cn(
-                  "flex animate-in slide-in-from-bottom-2 duration-300",
+                  "flex group",
                   isMe ? "justify-end" : "justify-start"
                 )}
               >
                 <div className={cn(
-                  "max-w-[80%] flex flex-col",
+                  "max-w-[75%] flex flex-col",
                   isMe ? "items-end" : "items-start"
                 )}>
                   <div className={cn(
-                    "px-5 py-3 rounded-2xl text-sm shadow-xl",
+                    "px-7 py-4 rounded-[32px] text-[14px] leading-relaxed shadow-xl",
                     isMe 
-                      ? "bg-indigo-600 text-white rounded-tr-none shadow-indigo-600/10" 
-                      : "bg-gray-800 text-gray-200 rounded-tl-none shadow-black/20"
+                      ? "bg-indigo-600 text-white rounded-tr-none" 
+                      : "bg-white/5 text-gray-200 rounded-tl-none border border-white/5"
                   )}>
                     {msg.text}
                   </div>
-                  <div className="flex items-center gap-2 mt-1.5 px-2">
-                    <span className="text-[10px] font-medium text-gray-500">
+                  <div className={cn(
+                    "flex items-center gap-2 mt-2 px-1 opacity-40",
+                    isMe ? "flex-row-reverse" : "flex-row"
+                  )}>
+                    <span className="text-[9px] font-black text-gray-600 uppercase">
                       {msg.createdAt ? format(msg.createdAt.toDate(), "HH:mm") : "..."}
                     </span>
                     {isMe && (
-                      <CheckCheck className={cn("w-3.5 h-3.5", msg.read ? "text-indigo-400" : "text-gray-600")} />
+                      <CheckCheck className={cn("w-3.5 h-3.5", msg.read ? "text-indigo-400" : "text-gray-700")} />
                     )}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })
         )}
       </div>
 
-      {/* Input Area */}
-      <div className="p-6 bg-gray-950/50 border-t border-gray-800">
-        <form onSubmit={handleSendMessage} className="flex gap-4 items-center">
+      <div className="p-8 bg-gray-950/80 backdrop-blur-3xl border-t border-white/5">
+        <form onSubmit={handleSendMessage} className="flex gap-5 items-center">
           <input 
             type="text" 
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
-            placeholder="Describe tu consulta..." 
-            className="flex-1 bg-gray-900 border border-gray-800 rounded-2xl px-6 py-4 text-sm text-gray-100 placeholder-gray-600 focus:border-indigo-500/50 outline-none transition-all shadow-inner"
+            placeholder="Escribe tu mensaje..." 
+            className="flex-1 bg-white/[0.03] border border-white/5 rounded-[28px] px-8 py-5 text-sm text-gray-100 placeholder-gray-600 focus:bg-white/5 focus:border-indigo-500/50 outline-none transition-all shadow-inner"
           />
           <button 
             type="submit"
             disabled={!newMessage.trim()}
-            className="w-14 h-14 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-2xl flex items-center justify-center transition-all shadow-xl shadow-indigo-600/30 active:scale-95 flex-shrink-0"
+            className="w-16 h-16 bg-white hover:bg-gray-100 disabled:opacity-20 text-black rounded-[24px] flex items-center justify-center transition-all shadow-2xl active:scale-95 flex-shrink-0"
           >
-            <Send className="w-5 h-5" />
+            <Send className="w-6 h-6" />
           </button>
         </form>
       </div>
