@@ -533,7 +533,7 @@ export default function OrdersDashboard() {
                         </div>
 
                         {/* Botones de Control Derecho */}
-                        <div className="flex items-center">
+                        <div className="flex items-center" onClick={(e) => { e.stopPropagation(); setActiveActionOrderId(activeActionOrderId === order.id ? null : order.id); }}>
                             <AnimatePresence mode="wait">
                                {activeActionOrderId === order.id ? (
                                   <motion.div 
@@ -550,7 +550,7 @@ export default function OrdersDashboard() {
                                        className="px-6 py-3 bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border border-rose-500/30 rounded-xl transition-all duration-300 text-[10px] font-black uppercase tracking-widest flex items-center gap-3 soft-glow-button"
                                      >
                                         <Trash2 className="w-4 h-4" />
-                                        CANCELAR
+                                        CANCELAR PEDIDO
                                      </button>
                                      <button 
                                        onClick={(e) => {
@@ -560,7 +560,7 @@ export default function OrdersDashboard() {
                                        className="px-6 py-3 bg-[#00F3FF]/10 hover:bg-[#00F3FF] text-[#00F3FF] hover:text-black border border-[#00F3FF]/30 rounded-xl transition-all duration-300 text-[10px] font-black uppercase tracking-widest flex items-center gap-3 soft-glow-button"
                                      >
                                         <ChefHat className="w-4 h-4" />
-                                        INICIAR
+                                        PASAR A COCINA
                                      </button>
                                   </motion.div>
                                ) : (
@@ -574,7 +574,7 @@ export default function OrdersDashboard() {
                                )}
                             </AnimatePresence>
                          </div>
-                    </div>
+                      </div>
                   </motion.div>
                 ))
               )}
@@ -668,7 +668,7 @@ export default function OrdersDashboard() {
                         </div>
 
                         {/* Botones de Control Derecho */}
-                        <div className="flex items-center">
+                        <div className="flex items-center" onClick={(e) => { e.stopPropagation(); setActiveActionOrderId(activeActionOrderId === order.id ? null : order.id); }}>
                             <AnimatePresence mode="wait">
                                {activeActionOrderId === order.id ? (
                                   <motion.div 
@@ -685,7 +685,7 @@ export default function OrdersDashboard() {
                                        className="px-6 py-3 bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border border-rose-500/30 rounded-xl transition-all duration-300 text-[10px] font-black uppercase tracking-widest flex items-center gap-3 soft-glow-button"
                                      >
                                         <Trash2 className="w-4 h-4" />
-                                        CANCELAR
+                                        CANCELAR PEDIDO
                                      </button>
                                      <button 
                                        onClick={(e) => {
@@ -695,7 +695,7 @@ export default function OrdersDashboard() {
                                        className="px-6 py-3 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-500 hover:text-white border border-emerald-500/30 rounded-xl transition-all duration-300 text-[10px] font-black uppercase tracking-widest flex items-center gap-3 soft-glow-button"
                                      >
                                         <Truck className="w-4 h-4" />
-                                        ENVIAR
+                                        ASIGNAR REPARTIDOR
                                      </button>
                                   </motion.div>
                                ) : (
@@ -804,46 +804,48 @@ export default function OrdersDashboard() {
 
                         {/* Botones de Control Derecho */}
                         <div className="flex items-center gap-4">
-                            <AnimatePresence mode="wait">
-                               {activeActionOrderId === order.id ? (
-                                  <motion.div 
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0, x: 20 }}
-                                    className="flex flex-col gap-2"
-                                  >
-                                     <button 
-                                       onClick={(e) => {
-                                          e.stopPropagation();
-                                          cancelOrder(order.id);
-                                       }}
-                                       className="px-6 py-3 bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border border-rose-500/30 rounded-xl transition-all duration-300 text-[10px] font-black uppercase tracking-widest flex items-center gap-3 soft-glow-button"
-                                     >
-                                        <Trash2 className="w-4 h-4" />
-                                        CANCELAR
-                                     </button>
-                                     <button 
-                                       onClick={(e) => {
-                                          e.stopPropagation();
-                                          setSelectedOrderForIncident(order.id);
-                                          setShowIncidentModal(true);
-                                       }}
-                                       className="px-6 py-3 bg-amber-500/10 hover:bg-amber-500 text-amber-500 hover:text-white border border-amber-500/30 rounded-xl transition-all duration-300 text-[10px] font-black uppercase tracking-widest flex items-center gap-3 soft-glow-button"
-                                     >
-                                        <AlertCircle className="w-4 h-4" />
-                                        INCIDENCIA
-                                     </button>
-                                  </motion.div>
-                               ) : (
-                                  <motion.div 
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-brand-gold/20 group-hover:text-brand-gold transition-all duration-500 shadow-inner"
-                                  >
-                                     <ChevronRight className="w-6 h-6 transform group-hover:translate-x-1 transition-transform" />
-                                  </motion.div>
-                               )}
-                            </AnimatePresence>
+                            <div className="flex items-center" onClick={(e) => { e.stopPropagation(); setActiveActionOrderId(activeActionOrderId === order.id ? null : order.id); }}>
+                                <AnimatePresence mode="wait">
+                                   {activeActionOrderId === order.id ? (
+                                      <motion.div 
+                                        initial={{ opacity: 0, x: 20 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        exit={{ opacity: 0, x: 20 }}
+                                        className="flex flex-col gap-2"
+                                      >
+                                         <button 
+                                           onClick={(e) => {
+                                              e.stopPropagation();
+                                              cancelOrder(order.id);
+                                           }}
+                                           className="px-6 py-3 bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border border-rose-500/30 rounded-xl transition-all duration-300 text-[10px] font-black uppercase tracking-widest flex items-center gap-3 soft-glow-button"
+                                         >
+                                            <Trash2 className="w-4 h-4" />
+                                            CANCELAR PEDIDO
+                                         </button>
+                                         <button 
+                                           onClick={(e) => {
+                                              e.stopPropagation();
+                                              setSelectedOrderForIncident(order.id);
+                                              setShowIncidentModal(true);
+                                           }}
+                                           className="px-6 py-3 bg-amber-500/10 hover:bg-amber-500 text-amber-500 hover:text-white border border-amber-500/30 rounded-xl transition-all duration-300 text-[10px] font-black uppercase tracking-widest flex items-center gap-3 soft-glow-button"
+                                         >
+                                            <AlertCircle className="w-4 h-4" />
+                                            MARCAR INCIDENCIA
+                                         </button>
+                                      </motion.div>
+                                   ) : (
+                                      <motion.div 
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-white/20 group-hover:bg-brand-gold/20 group-hover:text-brand-gold transition-all duration-500 shadow-inner"
+                                      >
+                                         <ChevronRight className="w-6 h-6 transform group-hover:translate-x-1 transition-transform" />
+                                      </motion.div>
+                                   )}
+                                </AnimatePresence>
+                            </div>
 
                             <button 
                                onClick={(e) => {
