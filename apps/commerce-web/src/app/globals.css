@@ -1,3 +1,240 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Luxury Scrollbar - High Contrast */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, transparent, #c5a059, transparent);
+  border-radius: 10px;
+}
+
+/* Surface Illumination */
+.bg-illumination {
+  background: radial-gradient(circle at top center, rgba(197, 160, 89, 0.12) 0%, transparent 40%),
+              radial-gradient(circle at 10% 10%, rgba(197, 160, 89, 0.05) 0%, transparent 30%),
+              #050505;
+}
+
+/* Ultra Sharp Classes (Nitido) */
+.nitido-border {
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.5);
+}
+
+.shimmer-gold {
+  background: linear-gradient(110deg, rgba(197, 160, 89, 0.05) 45%, rgba(197, 160, 89, 0.15) 50%, rgba(197, 160, 89, 0.05) 55%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Improved Glassmorphism - Sharp & Bright */
+.glass-gold-premium {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(25px) saturate(180%);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    0 10px 40px -10px rgba(0, 0, 0, 0.6);
+}
+
+.gold-glow-text {
+  text-shadow: 0 0 15px rgba(197, 160, 89, 0.5);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(to bottom right, #F1E2BB 0%, #C5A059 50%, #967140 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* Custom Scrollbar for inner containers */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #C5A059;
+  border-radius: 10px;
+}
+
+/* Intense Futuristic Gaming Glow Utilities - EXTREME ILLUMINATION */
+.glow-blue {
+  border: 1px solid rgba(0, 243, 255, 1) !important;
+  box-shadow: 0 0 35px -2px rgba(0, 243, 255, 0.6),
+              inset 0 0 20px rgba(0, 243, 255, 0.3) !important;
+}
+
+.glow-red {
+  border: 1px solid rgba(255, 46, 46, 1) !important;
+  box-shadow: 0 0 35px -2px rgba(255, 46, 46, 0.7),
+              inset 0 0 20px rgba(255, 46, 46, 0.3) !important;
+}
+
+.glow-gold-orange {
+  border: 1px solid rgba(255, 191, 0, 1) !important;
+  box-shadow: 0 0 40px -2px rgba(255, 191, 0, 0.6),
+              inset 0 0 20px rgba(255, 191, 0, 0.3) !important;
+}
+
+.glow-emerald {
+  border: 1px solid rgba(52, 211, 153, 1) !important;
+  box-shadow: 0 0 35px -2px rgba(52, 211, 153, 0.6),
+              inset 0 0 20px rgba(52, 211, 153, 0.3) !important;
+}
+
+.halo-blue {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 243, 255, 0.15) 0%, transparent 70%);
+}
+
+.halo-red {
+  background: radial-gradient(circle at 50% 0%, rgba(255, 46, 46, 0.18) 0%, transparent 70%);
+}
+
+.halo-gold {
+  background: radial-gradient(circle at 50% 0%, rgba(255, 191, 0, 0.15) 0%, transparent 70%);
+}
+
+.neon-text-blue {
+  color: #00F3FF;
+  text-shadow: 0 0 15px rgba(0, 243, 255, 0.9), 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.neon-text-red {
+  color: #FF2E2E;
+  text-shadow: 0 0 15px rgba(255, 46, 46, 0.9), 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.neon-text-gold {
+  color: #FFBF00;
+  text-shadow: 0 0 15px rgba(255, 191, 0, 0.9), 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.neon-text-emerald {
+  color: #10B981;
+  text-shadow: 0 0 15px rgba(16, 185, 129, 0.9), 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Premium Scrollbar for Content */
+.scrollbar-premium::-webkit-scrollbar {
+  width: 5px;
+}
+.scrollbar-premium::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-premium::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #C5A059, #967140);
+  border-radius: 10px;
+}
+
+.shadow-gold-glow-large {
+  box-shadow: 0 15px 50px -5px rgba(197, 160, 89, 0.35);
+}
+
+.shadow-blue-glow-strong {
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+}
+
+.shadow-red-glow-strong {
+  box-shadow: 0 0 30px rgba(255, 46, 46, 0.5);
+}
+
+/* High Contrast & Visibility Improvements */
+.text-high-visibility {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.icon-high-visibility {
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.4));
+  opacity: 1 !important;
+}
+
+.glow-white {
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 0 25px -5px rgba(255, 255, 255, 0.25),
+              inset 0 0 10px rgba(255, 255, 255, 0.1) !important;
+}
+
+.halo-white {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+}
+
+.nitido-white {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* User Request: Subtle light highlights/halos to make sections/buttons stand out against total black */
+.soft-glow-card {
+  box-shadow: 0 0 50px -10px rgba(255, 255, 255, 0.15),
+              0 0 20px -5px rgba(255, 255, 255, 0.1),
+              inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(8, 8, 8, 0.8) !important;
+  backdrop-filter: blur(20px);
+}
+
+.soft-glow-card:hover {
+  box-shadow: 0 0 80px -5px rgba(255, 255, 255, 0.2),
+              0 0 30px -2px rgba(255, 255, 255, 0.12),
+              inset 0 1px 2px rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  transform: translateY(-4px);
+  background: rgba(12, 12, 12, 0.85) !important;
+}
+
+.soft-glow-button {
+  box-shadow: 0 0 35px -5px rgba(255, 255, 255, 0.25),
+              0 10px 40px rgba(0, 0, 0, 0.95),
+              inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.soft-glow-button:hover:not(:disabled) {
+  box-shadow: 0 0 60px -2px rgba(255, 255, 255, 0.4),
+              0 15px 50px rgba(0, 0, 0, 1),
+              inset 0 1px 2px rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  transform: translateY(-5px) scale(1.04);
+}
+
+/* Enhance existing glass-premium */
+.glass-gold-premium {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(25px) saturate(180%);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    0 0 30px -10px rgba(255, 255, 255, 0.05),
+    0 10px 40px -10px rgba(0, 0, 0, 0.6);
+}
