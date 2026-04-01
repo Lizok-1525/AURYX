@@ -1,0 +1,10 @@
+query ListAllMerchants @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  merchants {
+    id
+    name
+    cuisineType
+    address
+    status
+    operatingHours
+  }
+}
