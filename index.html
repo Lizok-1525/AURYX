@@ -1,200 +1,244 @@
-<!Doctype html>
+<!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AURYX COMPANY JL</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AURYX COMPANY JL</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-  <!-- Bootstrap CSS -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-    rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css" />
 
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/custom.css" />
-</head>
+    <link
+      rel="icon"
+      type="image/png"
+      href="img/favicon/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="icon" type="image/svg+xml" href="img/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="img/favicon/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="img/favicon/apple-touch-icon.png"
+    />
+    <meta name="apple-mobile-web-app-title" content="MyWebSite" />
+    <link rel="manifest" href="img/favicon/site.webmanifest" />
+  </head>
 
-<body>
-  <nav class="navbar navbar-expand-lg navbar-light bg-blackshadow-sm ">
-    <div class="container">
+  <body>
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-blackshadow-sm auryx-navbar fixed-top"
+    >
+      <div class="container">
+        <!-- Marca -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img
+            src="img/logo.png"
+            alt="AURYX Logo"
+            height="50"
+            class="me-2 logo"
+            width="auto"
+            height="auto"
+        /></a>
+        <span class="fw-bold fst-italic text-gold align-items-center"
+          >AURYX COMPANY JL</span
+        >
 
-      <!-- Marca -->
-      <a class="navbar-brand d-flex align-items-center" href="index.php">
-        <img src="img/logo.png" alt="AURYX Logo" height="50" class="me-2 logo" width="auto" height="auto"></a>
-      <span class=" fw-bold fst-italic text-gold align-items-center">AURYX COMPANY JL</span>
+        <!-- Botón móvil -->
+        <button
+          class="navbar-toggler border-warning"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
+        <!-- Links -->
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+          <a class="nav-link px-3 text-white" href="nosotros.html">Nosotros</a>
 
-      <!-- Botón móvil -->
-      <button class="navbar-toggler  border-warning" type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+          <a class="nav-link px-3 text-white" href="servicios.html"
+            >Servicios</a
+          >
 
-      <!-- Links -->
-      <div class="collapse navbar-collapse justify-content-end" id="menu">
+          <a class="nav-link px-3 text-white" href="recompensas.html"
+            >Recompensas</a
+          >
 
-        <a class="nav-link px-3 text-white" href="nosotros.php">Nosotros</a>
-
-        <a class="nav-link px-3 text-white" href="servicios.php">Servicios</a>
-
-        <a class="nav-link px-3 text-white" href="recompensas.php">Recompensas</a>
-
-        <a class="btn btn-warning ms-lg-3 px-4 rounded-pill" href="contacto.php"> Contacto</a>
-
+          <a
+            class="btn btn-warning ms-lg-3 px-4 rounded-pill"
+            href="contacto.html"
+          >
+            Contacto</a
+          >
+        </div>
       </div>
+    </nav>
+    <!-- HERO -->
 
-    </div>
-  </nav>
-  <!-- HERO -->
+    <section
+      class="hero-section d-flex align-items-center text-center text-white"
+    >
+      <div class="container p-5 h-25">
+        <h1 class="display-4 fw-bold hero-title">
+          Impulsamos negocios.<br />
+          <span class="text-gold">Repartimos crecimiento.</span>
+        </h1>
+        <p class="lead mt-4 hero-subtitle">
+          Conectamos restaurantes y clientes con tecnología inteligente.
+        </p>
+        <a href="contacto.html" class="btn btn-dorado btn-lg mt-3"
+          >Contactar por WhatsApp</a
+        >
+        <div class="mb-5"></div>
+      </div>
+    </section>
 
-  <section class="hero-section d-flex align-items-center text-center text-white">
-    <div class="container p-5 h-25">
-      <h1 class="display-4  fw-bold hero-title">
-        Impulsamos negocios.<br>
-        <span class="text-gold">Repartimos crecimiento.</span>
-      </h1>
-      <p class="lead mt-4 hero-subtitle">
-        Conectamos restaurantes y clientes con tecnología inteligente.
-      </p>
-      <a href="https://wa.me/34614395847" class="btn btn-dorado btn-lg mt-3">Contactar por WhatsApp</a>
-      <div class="mb-5"></div>
-    </div>
-  </section>
+    <section class="beneficios-luxury py-7" id="beneficios">
+      <div class="container">
+        <div class="text-center mt-1 mb-5">
+          <h2 class="luxury-title">Beneficios <span>AURYX</span></h2>
+          <p class="luxury-subtitle">
+            Tecnología inteligente diseñada para dominar el mercado.
+          </p>
+        </div>
 
+        <div class="row g-5">
+          <div class="col h-1">
+            <div class="luxury-card" data-content="entrega">
+              <div class="luxury-icon">⏱</div>
+              <h4>Tiempo de Entrega</h4>
+              <p>
+                Entrega garantizada en tiempos récord con seguimiento en tiempo
+                real.
+              </p>
+            </div>
+          </div>
 
-  <section class="beneficios-luxury py-7" id="beneficios">
-    <div class="container">
+          <div class="col h-1">
+            <div class="luxury-card" data-content="recompensas">
+              <div class="luxury-icon">🎁</div>
+              <h4>Sistema de Recompensas</h4>
+              <p>Fidelización automática que aumenta la recompra.</p>
+            </div>
+          </div>
 
-      <div class="text-center mt-1 mb-5">
-        <h2 class="luxury-title">
-          Beneficios <span>AURYX</span>
-        </h2>
-        <p class="luxury-subtitle">
-          Tecnología inteligente diseñada para dominar el mercado.
+          <div class="col h-1">
+            <div class="luxury-card" data-content="reparto">
+              <div class="luxury-icon">🚚</div>
+              <h4>Tiempo de Reparto</h4>
+              <p>Optimización logística con rutas inteligentes.</p>
+            </div>
+          </div>
+
+          <div class="col h-1">
+            <div class="luxury-card" data-content="problemas">
+              <div class="luxury-icon">🛠</div>
+              <h4>Solución de Problemas</h4>
+              <p>Soporte inmediato ante cualquier incidencia.</p>
+            </div>
+          </div>
+
+          <div class="col h-1">
+            <div class="luxury-card" data-content="vip">
+              <div class="luxury-icon">⭐</div>
+              <h4>Exclusividad</h4>
+              <p>Ventaja competitiva real en tu zona.</p>
+            </div>
+          </div>
+        </div>
+        <div class="benefit-content p-4 mt-4rounded shadow">
+          <div id="benefit-text" class="text-white"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- QUIENES SOMOS -->
+    <!-- ===================== -->
+
+    <section class="auryx-about">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 about-content">
+            <h2 class="about-title">Quiénes Somos</h2>
+
+            <p class="about-text">
+              AURYX COMPANY JL es una plataforma que impulsa el comercio local
+              mediante logística inteligente. Transformamos negocios
+              tradicionales en ecosistemas digitales eficientes y escalables.
+            </p>
+
+            <a href="nosotros.html" class="btn btn-dorado mt-3"> Conoce más </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section py-5 border-top-gold">
+      <div class="container text-center text-white">
+        <h3 class="stats-title mb-5 fw-light">
+          Operamos
+          <span class="text-gold-gradient">donde crece el comercio.</span>
+        </h3>
+
+        <div class="row g-4">
+          <div class="col-md-4 stat-item">
+            <div class="stat-number">+120</div>
+            <div class="stat-label">Negocios activos</div>
+          </div>
+          <div class="col-md-4 stat-item border-start-gold">
+            <div class="stat-number">+50K</div>
+            <div class="stat-label">Pedidos completados</div>
+          </div>
+          <div class="col-md-4 stat-item border-start-gold">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Clientes satisfechos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auryx-cta">
+      <div class="container text-center">
+        <h2 class="cta-title">¿Listo para crecer?</h2>
+      </div>
+    </section>
+    <!-- BOTÓN WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/34614395847" class="whatsapp-float">💬</a>
+
+    <footer class="auryx-footer">
+      <div class="container text-center">
+        <div class="footer-divider"></div>
+
+        <h3 class="footer-logo">AURYX</h3>
+
+        <div class="footer-links">
+          <a href="aviso-legal.html">Aviso Legal</a>
+          <a href="politica-cookies.html">Política de Cookies</a>
+          <a href="politica-privacidad.html">Política de Privacidad</a>
+          <a href="terminos-condiciones.html">Términos y Condiciones</a>
+          <a href="politica-devoluciones.html">Política de Devoluciones</a>
+          <a href="contacto.html">Soporte</a>
+        </div>
+
+        <p class="footer-copy">
+          © 2026 AURYX COMPANY JL · Tecnología que impulsa negocios
         </p>
       </div>
+    </footer>
 
-      <div class="row g-5">
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-        <div class="col h-1">
-          <div class="luxury-card" data-content="entrega">
-            <div class="luxury-icon">⏱</div>
-            <h4>Tiempo de Entrega</h4>
-            <p>Entrega garantizada en tiempos récord con seguimiento en tiempo real.</p>
-          </div>
-        </div>
-
-        <div class="col h-1">
-          <div class="luxury-card" data-content="recompensas">
-            <div class="luxury-icon">🎁</div>
-            <h4>Sistema de Recompensas</h4>
-            <p>Fidelización automática que aumenta la recompra.</p>
-          </div>
-        </div>
-
-        <div class="col h-1">
-          <div class="luxury-card" data-content="reparto">
-            <div class="luxury-icon">🚚</div>
-            <h4>Tiempo de Reparto</h4>
-            <p>Optimización logística con rutas inteligentes.</p>
-          </div>
-        </div>
-
-        <div class="col h-1">
-          <div class="luxury-card" data-content="problemas">
-            <div class="luxury-icon">🛠</div>
-            <h4>Solución de Problemas</h4>
-            <p>Soporte inmediato ante cualquier incidencia.</p>
-          </div>
-        </div>
-
-        <div class="col h-1">
-          <div class="luxury-card" data-content="vip">
-            <div class="luxury-icon">⭐</div>
-            <h4>Exclusividad</h4>
-            <p>Ventaja competitiva real en tu zona.</p>
-          </div>
-        </div>
-
-      </div>
-      <div class="benefit-content p-4 mt-4rounded shadow">
-        <div id="benefit-text" class="text-white">
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- ===================== -->
-  <!-- QUIENES SOMOS -->
-  <!-- ===================== -->
-
-  <section class="auryx-about">
-
-    <div class="container">
-
-      <div class="row align-items-center">
-
-        <div class="col-lg-6 about-content">
-
-          <h2 class="about-title">Quiénes Somos</h2>
-
-          <p class="about-text">
-
-            AURYX COMPANY JL es una plataforma que impulsa el comercio local
-            mediante logística inteligente.
-
-            Transformamos negocios tradicionales en ecosistemas digitales
-            eficientes y escalables.
-
-          </p>
-
-          <a href="#" class="btn btn-dorado mt-3">
-            Conoce más
-          </a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <section class="stats-section py-5 border-top-gold">
-    <div class="container text-center text-white">
-      <h3 class="mb-5 fw-light">Operamos <span class="text-gold-gradient">donde crece el comercio.</span></h3>
-
-      <div class="row g-4">
-        <div class="col-md-4 stat-item">
-          <div class="stat-number">+120</div>
-          <div class="stat-label">Negocios activos</div>
-        </div>
-        <div class="col-md-4 stat-item border-start-gold">
-          <div class="stat-number">+50K</div>
-          <div class="stat-label">Pedidos completados</div>
-        </div>
-        <div class="col-md-4 stat-item border-start-gold">
-          <div class="stat-number">98%</div>
-          <div class="stat-label">Clientes satisfechos</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BOTÓN WHATSAPP FLOTANTE -->
-  <a href="https://wa.me/34614395847" class="whatsapp-float">💬</a>
-
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Custom JS -->
-  <script src="js/script.js"></script>
-
-</body>
-
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+  </body>
 </html>

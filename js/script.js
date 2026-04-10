@@ -102,3 +102,51 @@ document.addEventListener("DOMContentLoaded", function () {
     observer.observe(card);
   });
 });
+
+document.addEventListener("scroll", () => {
+  const cta = document.querySelector(".auryx-cta");
+
+  if (!cta) return;
+
+  const position = cta.getBoundingClientRect().top;
+
+  if (position < window.innerHeight - 100) {
+    cta.style.opacity = "1";
+    cta.style.transform = "translateY(0)";
+  }
+});
+
+// =====================
+// COOKIE BANNER
+// =====================
+function acceptCookies() {
+  localStorage.setItem("cookiesAccepted", "true");
+  const banner = document.getElementById("cookie-banner");
+  if(banner) banner.style.display = "none";
+}
+
+function rejectCookies() {
+  localStorage.setItem("cookiesAccepted", "false");
+  const banner = document.getElementById("cookie-banner");
+  if(banner) banner.style.display = "none";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  if (!localStorage.getItem("cookiesAccepted")) {
+    const bannerHTML = `
+      <div id="cookie-banner" class="cookie-banner" style="display: none;">
+        <p>
+          Usamos cookies para mejorar tu experiencia. 
+          <a href="politica-cookies.html">Leer más</a>
+        </p>
+        <div>
+          <button onclick="acceptCookies()">Aceptar</button>
+          <button onclick="rejectCookies()">Rechazar</button>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', bannerHTML);
+    const bannerEl = document.getElementById("cookie-banner");
+    if(bannerEl) bannerEl.style.display = "flex";
+  }
+});

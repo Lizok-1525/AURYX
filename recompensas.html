@@ -1,62 +1,165 @@
-    <!doctype html>
-    <html lang="es">
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AURYX COMPANY JL</title>
 
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>AURYX COMPANY JL</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-      <!-- Bootstrap CSS -->
-      <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-        rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css" />
+  </head>
 
-      <!-- Custom CSS -->
-      <link rel="stylesheet" href="css/custom.css" />
-    </head>
+  <body>
+    <nav
+      class="navbar navbar-expand-lg navbar-light auryx-navbar fixed-top shadow-sm"
+    >
+      <div class="container">
+        <!-- Marca -->
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img
+            src="img/logo.png"
+            alt="AURYX Logo"
+            height="50"
+            class="me-2 logo"
+            width="auto"
+            height="auto"
+        /></a>
+        <span class="fw-bold fst-italic text-gold align-items-center"
+          >AURYX COMPANY JL</span
+        >
 
-    <body>
-      <nav class="navbar navbar-expand-lg navbar-light bg-blackshadow-sm ">
-        <div class="container">
+        <!-- Botón móvil -->
+        <button
+          class="navbar-toggler border-warning"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-          <!-- Marca -->
-          <a class="navbar-brand d-flex align-items-center" href="index.php">
-            <img src="img/logo.png" alt="AURYX Logo" height="50" class="me-2 logo" width="auto" height="auto"></a>
-          <span class=" fw-bold fst-italic text-gold align-items-center">AURYX COMPANY JL</span>
+        <!-- Links -->
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+          <a class="nav-link px-3 text-white" href="nosotros.html">Nosotros</a>
 
+          <a class="nav-link px-3 text-white" href="servicios.html"
+            >Servicios</a
+          >
 
-          <!-- Botón móvil -->
-          <button class="navbar-toggler  border-warning" type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#menu">
-            <span class="navbar-toggler-icon"></span>
-          </button>
+          <a class="nav-link px-3 text-white" href="recompensas.html"
+            >Recompensas</a
+          >
 
-          <!-- Links -->
-          <div class="collapse navbar-collapse justify-content-end" id="menu">
-
-            <a class="nav-link px-3 text-white" href="nosotros.php">Nosotros</a>
-
-            <a class="nav-link px-3 text-white" href="servicios.php">Servicios</a>
-
-            <a class="nav-link px-3 text-white" href="recompensas.php">Recompensas</a>
-
-            <a class="btn btn-warning ms-lg-3 px-4 rounded-pill" href="contacto.php"> Contacto</a>
-
-          </div>
-
+          <a
+            class="btn btn-warning ms-lg-3 px-4 rounded-pill"
+            href="contacto.html"
+          >
+            Contacto</a
+          >
         </div>
-      </nav>
+      </div>
+    </nav>
 
-      <!-- RECOMPENSAS -->
-      <section id="recompensas" class="py-5 text-center">
-        <div class="container">
-          <h2 class="mb-4">Sistema de Recompensas</h2>
-          <p class="lead">
-            Cada pedido suma puntos. Más pedidos, más beneficios exclusivos.
+    <!-- RECOMPENSAS -->
+    <div class="content">
+      <section class="d-flex align-items-center text-center text-white">
+        <div class="container p-5">
+          <h1 class="display-4 fw-bold hero-title">
+            Sistema de <span class="text-gold">Recompensas</span>
+          </h1>
+          <p class="lead mt-4 hero-subtitle">
+            Cada pedido suma puntos. Más pedidos, más beneficios exclusivos
+            diseñados para ti.
           </p>
         </div>
       </section>
-    </body>
 
-    </html>
+      <section id="recompensas" class="py-5">
+        <div class="container">
+          <div class="text-center mb-5">
+            <h2 class="luxury-title">Beneficios por <span>Fidelidad</span></h2>
+            <p class="luxury-subtitle">
+              Descubre cómo premiamos tu confianza en AURYX.
+            </p>
+          </div>
+
+          <div class="row g-4 text-center">
+            <div class="col-md-4">
+              <div class="luxury-card">
+                <div class="luxury-icon">🥉</div>
+                <h4 class="text-gold">Nivel Bronze</h4>
+                <p>
+                  Acumula el 1% en puntos de cada compra. Acceso a promociones
+                  base.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="luxury-card">
+                <div class="luxury-icon">🥈</div>
+                <h4 class="text-gold">Nivel Plata</h4>
+                <p>
+                  Acumula el 3% en puntos. Envíos gratuitos en pedidos
+                  seleccionados.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="luxury-card">
+                <div class="luxury-icon">🥇</div>
+                <h4 class="text-gold">Nivel Oro</h4>
+                <p>
+                  Acumula el 5% en puntos. Soporte VIP y regalos sorpresa
+                  mensuales.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 p-5 luxury-card text-center">
+            <h3 class="text-gold mb-3">¿Cómo funciona?</h3>
+            <p class="text-white opacity-75">
+              Es automático. Al realizar tus pedidos con nosotros, el sistema
+              rastrea tu actividad y te asigna el nivel correspondiente para que
+              disfrutes de las ventajas sin complicaciones.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer class="auryx-footer">
+      <div class="container text-center">
+        <div class="footer-divider"></div>
+        <h3 class="footer-logo">AURYX</h3>
+        <div class="footer-links">
+          <a href="aviso-legal.html">Aviso Legal</a>
+          <a href="politica-cookies.html">Política de Cookies</a>
+          <a href="politica-privacidad.html">Política de Privacidad</a>
+          <a href="terminos-condiciones.html">Términos y Condiciones</a>
+          <a href="politica-devoluciones.html">Política de Devoluciones</a>
+          <a href="contacto.html">Soporte</a>
+        </div>
+        <p class="footer-copy">
+          © 2026 AURYX COMPANY JL · Tecnología que impulsa negocios
+        </p>
+      </div>
+    </footer>
+
+    <!-- BOTÓN WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/34614395847" class="whatsapp-float">💬</a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
